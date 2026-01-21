@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsche Geschichte 1900 - 1999</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        :root {
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --bg: #f4f7f6;
+            --text: #333;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Timeline Container */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            top: 10px;
+            transform: translateX(-50%);
+            z-index: 2;
+            border: 4px solid var(--white);
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            width: 85%;
+            margin: 0 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border-left: 5px solid var(--accent);
+        }
+
+        .year {
+            font-weight: 800;
+            color: var(--accent);
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .short-desc {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .detail-desc {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, margin-top 0.3s;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .timeline-content:hover .detail-desc,
+        .timeline-content:focus .detail-desc {
+            max-height: 300px;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        /* Detailed Info Section */
+        .deep-dive {
+            background: var(--white);
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+            border-top: 5px solid var(--accent);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: var(--bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .info-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--primary);
+            color: var(--white);
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-item {
+                justify-content: flex-start;
+                padding-left: 40px;
+                padding-right: 0;
+            }
+            .timeline-item:nth-child(even) {
+                padding-left: 40px;
+            }
+            .timeline-dot {
+                left: 20px;
+            }
+            .timeline-content {
+                width: 100%;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Chronik 1900 - 1999</h1>
+        <p>Ein Jahrhundert deutscher Geschichte</p>
+    </header>
+
+    <div class="container">
+        <div class="timeline">
+            <!-- 1900 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" tabindex="0">
+                    <span class="year">1900</span>
+                    <p class="short-desc">Das Bürgerliche Gesetzbuch (BGB) tritt in Kraft</p>
+                    <div class="detail-desc">
+                        Ein einheitliches Zivilrecht für das gesamte Deutsche Kaiserreich löst die regionalen Partikularrechte ab. Es ist bis heute die Grundlage des deutschen Privatrechts.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1914 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" tabindex="0">
+                    <span class="year">1914 - 1918</span>
+                    <p class="short-desc">Erster Weltkrieg</p>
+                    <div class="detail-desc">
+                        Nach dem Attentat von Sarajevo beginnt der "Große Krieg". Er endet 1918 mit der Niederlage Deutschlands und dem Sturz der Monarchie (Novemberrevolution).
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1919 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" tabindex="0">
+                    <span class="year">1919</span>
+                    <p class="short-desc">Weimarer Republik</p>
+                    <div class="detail-desc">
+                        Deutschland wird eine parlamentarische Demokratie. Die Verfassung wird in Weimar verabschiedet. Gleichzeitig muss der Versailler Vertrag unterzeichnet werden.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1933 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" tabindex="0">
+                    <span class="year">1933</span>
+                    <p class="short-desc">Machtergreifung der Nationalsozialisten</p>
+                    <div class="detail-desc">
+                        Adolf Hitler wird zum Reichskanzler ernannt. Kurz darauf folgt die Gleichschaltung des Staates und die Errichtung einer totalitären Diktatur.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1939-1945 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" tabindex="0">
+                    <span class="year">1939 - 1945</span>
+                    <p class="short-desc">Zweiter Weltkrieg & Holocaust</p>
+                    <div class="detail-desc">
+                        Mit dem Überfall auf Polen beginnt der verheerendste Krieg der Menschheitsgeschichte. Er endet mit der bedingungslosen Kapitulation Deutschlands und der Befreiung der Konzentrationslager.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1949 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" tabindex="0">
+                    <span class="year">1949</span>
+                    <p class="short-desc">Gründung von BRD und DDR</p>
+                    <div class="detail-desc">
+                        Die Teilung Deutschlands wird zementiert: Im Westen entsteht die Bundesrepublik Deutschland, im Osten die Deutsche Demokratische Republik.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1961 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" tabindex="0">
+                    <span class="year">1961</span>
+                    <p class="short-desc">Bau der Berliner Mauer</p>
+                    <div class="detail-desc">
+                        Um die Fluchtwelle aus dem Osten zu stoppen, riegelt die DDR-Führung die Grenzen in Berlin vollständig ab. Die Stadt bleibt 28 Jahre geteilt.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1989 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" tabindex="0">
+                    <span class="year">1989</span>
+                    <p class="short-desc">Fall der Berliner Mauer</p>
+                    <div class="detail-desc">
+                        Infolge friedlicher Proteste ("Wir sind das Volk") öffnet die DDR am 9. November die Grenzen. Ein Meilenstein der Weltgeschichte.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1990 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" tabindex="0">
+                    <span class="year">1990</span>
+                    <p class="short-desc">Deutsche Wiedervereinigung</p>
+                    <div class="detail-desc">
+                        Am 3. Oktober tritt der Einigungsvertrag in Kraft. Deutschland ist nach über 40 Jahren Teilung wieder ein souveräner Staat.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1999 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" tabindex="0">
+                    <span class="year">1999</span>
+                    <p class="short-desc">Umzug der Regierung nach Berlin</p>
+                    <div class="detail-desc">
+                        Der Deutsche Bundestag zieht offiziell von Bonn nach Berlin in das umgebaute Reichstagsgebäude um.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="deep-dive">
+        <div class="container">
+            <h2>Historische Vertiefung</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Die Weltkriege</h3>
+                    <p>Der Erste Weltkrieg (1914–1918) markierte das Ende des Imperialismus. Der Zweite Weltkrieg (1939–1945), entfacht durch das NS-Regime, führte zu globaler Zerstörung und dem Völkermord an den europäischen Juden.</p>
+                </div>
+                <div class="info-card">
+                    <h3>NS-Regime</h3>
+                    <p>Zwischen 1933 und 1945 prägten Terror, Propaganda und Rassenideologie Deutschland. Die totale Kontrolle über die Gesellschaft führte in die Katastrophe der Shoah und den totalen Krieg.</p>
+                </div>
+                <div class="info-card">
+                    <h3>DDR & BRD</h3>
+                    <p>Im Kalten Krieg standen sich zwei Systeme gegenüber: Die soziale Marktwirtschaft und Demokratie im Westen (BRD) und die Planwirtschaft und sozialistische Einparteienherrschaft im Osten (DDR).</p>
+                </div>
+                <div class="info-card">
+                    <h3>Der Mauerfall</h3>
+                    <p>Am 9. November 1989 endete durch den Druck der Bevölkerung und politische Reformen in der Sowjetunion die Teilung Berlins. Dies ebnete den Weg zur deutschen Einheit 1990.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 - Zeitstrahl der deutschen Geschichte (1900-1999)</p>
+    </footer>
+
+</body>
+</html>
